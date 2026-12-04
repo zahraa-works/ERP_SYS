@@ -9,10 +9,10 @@ Managing multi-branch stock, warehouse replenishment, employee access control, a
 ### Dashboard & System Screens
 
 - **Admin Page (`adminpage`):**
-  ![Admin Page](./public/image/adminpage.jpg)
+  ![Admin Page](./public/image/adminpge.jpg)
 
 - **Admin Page Overview (`AdminPage2`):**
-  ![Admin Page Overview](./public/image/AdminPage2.jpg)
+  ![Admin Page Overview](./public/image/AdminPge2.jpg)
 
 - **Notifications (`notifications`):**
   ![Notifications](./public/image/notificationWarehouse.jpg)
