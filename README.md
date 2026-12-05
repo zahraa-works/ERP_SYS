@@ -18,7 +18,7 @@ Managing multi-branch stock, warehouse replenishment, employee access control, a
   ![Notifications](./public/image/notificationWarehouse.jpg)
 
 - **Add Employee (`addemployee`):**
-  ![Add Employee](./public/image/addemployee.jpg)
+  ![Add Employee](./public/image/addEmployee.jpg)
 
 - **Add Employee (`warehouse`):**
   ![Add Employee](./public/image/warehouse.jpg)
