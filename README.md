@@ -9,7 +9,8 @@ Managing multi-branch stock, warehouse replenishment, employee access control, a
 ### Dashboard & System Screens
 
 - **Admin Page (`adminpage`):**
-  ![Admin Page](./public/image/adminpge.jpg)
+  <img width="1905" height="928" alt="notificationWarehouse" src="https://github.com/user-attachments/assets/9714242d-d480-4117-ad7d-df0bf120f923" />
+
 
 - **Admin Page Overview (`AdminPage2`):**
   ![Admin Page Overview](./public/image/AdminPge2.jpg)
