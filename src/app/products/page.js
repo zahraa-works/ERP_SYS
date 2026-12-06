@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
-import { headers } from "next/headers";
+import { connection } from "next/server";
 import ProductsCatalogClient from "../components/ProductsCatalog";
+import { getCatalogCategories } from "../lib/catalog";
 
 function CatalogFallback() {
   return (
@@ -29,27 +30,15 @@ function CatalogFallback() {
 
 async function getInitialCategories() {
   try {
-    const hdrs = await headers();
-    const host =
-      hdrs.get("x-forwarded-host") || hdrs.get("host") || "localhost:3000";
-    const protocol = hdrs.get("x-forwarded-proto") || "http";
-
-    const res = await fetch(`${protocol}://${host}/api/getProduct`, {
-      cache: "no-store",
-    });
-
-    if (!res.ok) {
-      return { categories: [], error: "Failed to load categories" };
-    }
-
-    const data = await res.json();
-    return { categories: data.categories || [], error: "" };
+    const categories = await getCatalogCategories();
+    return { categories, error: "" };
   } catch {
     return { categories: [], error: "Failed to load categories" };
   }
 }
 
 async function CatalogContent() {
+  await connection();
   const { categories, error } = await getInitialCategories();
 
   return (
