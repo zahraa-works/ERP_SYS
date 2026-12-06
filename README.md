@@ -68,11 +68,12 @@ Managing multi-branch stock, warehouse replenishment, employee access control, a
    JWT_SECRET="replace-with-a-strong-secret-key"
    ```
 
-3. **Sync Database & Generate Prisma Client:**
+3. **Prepare an empty local development database & generate the Prisma client:**
    ```bash
    npx prisma generate
    npx prisma db push
    ```
+   The Prisma models map to the deployed database's existing lowercase table names. Do not run `db push` against production to apply these mappings; they do not change the physical schema.
 
 4. **Run the Application:**
    ```bash
