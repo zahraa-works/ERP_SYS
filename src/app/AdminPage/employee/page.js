@@ -98,7 +98,7 @@ export default function EmployeesPage() {
 
           <div className="flex items-center gap-3">
             <Link
-              href="/admin/dashboard"
+              href="/AdminPage"
               className="px-4 py-2.5 bg-[#1F1815] border border-[#5c4033]/60 hover:bg-[#4A3525]/60 text-[#E3D5CA] font-semibold text-xs rounded-xl transition-all"
             >
               Dashboard

@@ -48,20 +48,7 @@ export default function AdminDashboardPage() {
 
   <div className="relative z-10 space-y-8">
         
-    <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
-      <div>
-        <h2 className="text-3xl font-extrabold text-[#F5EBE6] tracking-wide">Admin Dashboard</h2>
-        <p className="text-[#E3D5CA]/70 text-sm mt-1">Real-time sales statistics and performance overview.</p>
-      </div>
-
-      <Link
-        href="/pos"
-        className="px-5 py-2.5 bg-gradient-to-r from-[#D4A373] to-[#8B5A2B] hover:from-[#e0b182] hover:to-[#9c6534] text-[#2C221E] text-sm font-extrabold rounded-xl shadow-lg shadow-black/30 transition-all text-center"
-      >
-        + New Sale Terminal
-      </Link>
-    </header>
-
+   
     {error && (
       <div className="p-4 mb-6 rounded-2xl bg-rose-950/70 border border-rose-500/40 text-rose-200 text-sm shadow-lg backdrop-blur-md">
         {error}
