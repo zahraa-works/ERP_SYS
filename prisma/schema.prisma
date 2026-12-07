@@ -19,6 +19,8 @@ model Category {
   attributes   Attribute[]
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
+
+  @@map("category")
 }
 
 model ProductType {
@@ -31,6 +33,7 @@ model ProductType {
   updatedAt  DateTime @updatedAt
 
   @@unique([name, categoryId])
+  @@map("producttype")
 }
 
 model Product {
@@ -46,6 +49,8 @@ model Product {
   saleItems  SaleItem[]         
   createdAt  DateTime           @default(now())
   updatedAt  DateTime           @updatedAt
+
+  @@map("product")
 }
 
 
@@ -55,6 +60,8 @@ model Attribute {
   categoryId Int?
   category   Category?         @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   products   ProductAttribute[]
+
+  @@map("attribute")
 }
 
 model ProductAttribute {
@@ -66,6 +73,7 @@ model ProductAttribute {
   value       String   
 
   @@unique([productId, attributeId])
+  @@map("productattribute")
 }
 
 model Branch {
@@ -77,6 +85,8 @@ model Branch {
   sales     Sale[]       
   createdAt DateTime       @default(now())
   updatedAt DateTime       @updatedAt
+
+  @@map("branch")
 }
 
 model ProductStock {
@@ -87,9 +97,11 @@ model ProductStock {
   branch    Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
   quantity  Int      @default(0)
 
-  @@unique([productId, branchId])
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@unique([productId, branchId])
+  @@map("productstock")
 }
 
 
@@ -98,17 +110,21 @@ model Permission {
   id          Int     @id @default(autoincrement())
   name        String  @unique
   description String?
-  roles       Role[]
+  roles       Role[]  @relation("permissiontorole")
+
+  @@map("permission")
 }
 
 model Role {
   id          Int          @id @default(autoincrement())
   name        String       @unique
   department  String?
-  permissions Permission[]
+  permissions Permission[] @relation("permissiontorole")
   employees   Employee[]
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
+
+  @@map("role")
 }
 
 model Employee {
@@ -125,6 +141,8 @@ model Employee {
   sales     Sale[]   
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@map("employee")
 }
 
 model users {
@@ -156,6 +174,8 @@ model Sale {
 
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
+
+  @@map("sale")
 }
 
 model SaleItem {
@@ -170,6 +190,8 @@ model SaleItem {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@map("saleitem")
 }
 model Notification {
   id         Int      @id @default(autoincrement())
@@ -179,4 +201,6 @@ model Notification {
   message    String   
   isRead     Boolean  @default(false)
   createdAt  DateTime @default(now())
+
+  @@map("notification")
 }
