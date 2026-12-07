@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { jwtVerify } from 'jose';
 import prisma from '@/app/lib/client';
+export const dynamic='force-dynamic';
 
 export async function POST(request) {
   try {
